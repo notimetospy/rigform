@@ -1,0 +1,264 @@
+[
+  {
+    "slug": "asus-strix-x370-f",
+    "name": "ROG Strix X370-F Gaming",
+    "brand": "ASUS",
+    "category": "mobo",
+    "dimsMm": [
+      305,
+      244,
+      36
+    ],
+    "index": 861,
+    "imageUrls": [
+      "https://dlcdnwebimgs.asus.com/gain/E679596F-6E65-4AEF-B2EF-260309417536"
+    ],
+    "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-x370-f-gaming-model/",
+    "mountsMm": {
+      "GPU": [
+        -28.1,
+        -31.55,
+        5
+      ],
+      "CPU": [
+        18.65,
+        54.65,
+        4.8
+      ],
+      "RAM": [
+        79,
+        57,
+        7
+      ],
+      "STORAGE": [
+        48,
+        -114.1,
+        5.5
+      ],
+      "COOLER": [
+        14,
+        55,
+        12
+      ]
+    },
+    "mirror": {
+      "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-032/56bd8923fdf341fd8d81b717055a61dd.glb",
+      "license": "by",
+      "author": "MUSHROOM_BUILDS",
+      "source": "https://sketchfab.com/models/56bd8923fdf341fd8d81b717055a61dd",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ]
+    },
+    "note": "Board height is an estimate. GPU and SSD mounts measured on the mirrored board.",
+    "demo": true
+  },
+  {
+    "slug": "rtx-3090-fe",
+    "name": "GeForce RTX 3090 Founders Edition",
+    "brand": "NVIDIA",
+    "category": "gpu",
+    "dimsMm": [
+      313,
+      138,
+      61
+    ],
+    "index": 254,
+    "imageUrls": [
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/ampere/rtx-3090/geforce-ampere-rtx-3090-og-1200x630.jpg"
+    ],
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3090/",
+    "mirror": {
+      "url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-040/9558cdaf901143369d8752b9491c41d2.glb",
+      "license": "by",
+      "author": "kirigami318",
+      "source": "https://sketchfab.com/models/9558cdaf901143369d8752b9491c41d2",
+      "rotationDeg": [
+        0,
+        0,
+        0
+      ],
+      "pivotMm": [
+        -57,
+        24,
+        -53
+      ]
+    },
+    "note": "Three-slot thickness estimate.",
+    "demo": true
+  },
+  {
+    "slug": "990-pro-1tb",
+    "name": "990 PRO 1 TB",
+    "brand": "Samsung",
+    "category": "storage",
+    "dimsMm": [
+      80.15,
+      22.15,
+      2.38
+    ],
+    "index": 3,
+    "imageUrls": [
+      "/previews/990-pro.webp"
+    ],
+    "source": "https://semiconductor.samsung.com/consumer-storage/internal-ssd/990-pro/",
+    "mirror": {
+      "url": "https://raw.githubusercontent.com/Jacob-Baker-Git/CustomPc/d2eea8451924634aeb8e1af41b12a41d0aa9790c/public/models/storage.glb",
+      "license": "by",
+      "author": "lime.ball.animations",
+      "source": "https://sketchfab.com/models/41b7bfda7eab40f8b13330913fd66fc2",
+      "rotationDeg": [
+        90,
+        0,
+        0
+      ],
+      "pivotMm": [
+        0,
+        0,
+        0
+      ]
+    },
+    "demo": true
+  },
+  {
+    "slug": "o11-dynamic-evo",
+    "name": "O11 Dynamic EVO",
+    "brand": "Lian Li",
+    "category": "case",
+    "dimsMm": [
+      465,
+      285,
+      459
+    ],
+    "index": 1,
+    "imageUrls": [
+      "https://lian-li.com/wp-content/uploads/2021/12/evo-600-000.jpg"
+    ],
+    "source": "https://lian-li.com/product/o11-dynamic-evo/",
+    "mountsMm": {
+      "MOBO": [
+        -97,
+        -5,
+        -37
+      ],
+      "PSU": [
+        -229,
+        -92,
+        -92
+      ],
+      "FAN": [
+        126,
+        0,
+        -82
+      ],
+      "COOLER": [
+        0,
+        208,
+        58
+      ]
+    }
+  },
+  {
+    "slug": "rtx-5090-fe",
+    "name": "GeForce RTX 5090 Founders Edition",
+    "brand": "NVIDIA",
+    "category": "gpu",
+    "dimsMm": [
+      304,
+      137,
+      40
+    ],
+    "index": 36,
+    "imageUrls": [
+      "https://www.nvidia.com/content/dam/en-zz/Solutions/geforce/graphic-cards/50-series/rtx-5090/geforce-rtx-5090-bm-xl770-d.jpg"
+    ],
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+    "note": "Two-slot thickness estimate."
+  },
+  {
+    "slug": "ryzen-7-9800x3d",
+    "name": "Ryzen 7 9800X3D",
+    "brand": "AMD",
+    "category": "cpu",
+    "dimsMm": [
+      40,
+      40,
+      4.5
+    ],
+    "index": 0,
+    "imageUrls": [
+      "https://c1.neweggimages.com/productimage/nb640/19-113-877-03.png",
+      "https://c1.neweggimages.com/productimage/nb640/19-113-877-04.png"
+    ],
+    "source": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
+    "note": "CPU package height estimate."
+  },
+  {
+    "slug": "delta-rgb-ddr5",
+    "name": "T-Force Delta RGB DDR5",
+    "brand": "TeamGroup",
+    "category": "ram",
+    "dimsMm": [
+      144.2,
+      7,
+      46.1
+    ],
+    "index": 3,
+    "imageUrls": [
+      "https://cdna.pcpartpicker.com/static/forever/images/product/d2e3f9b94f541ad51a19011026245df2.256p.jpg"
+    ],
+    "source": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr5/delta-rgb-ddr5-FF3D532G6000HC30DC01/",
+    "imageSource": "https://fr.pcpartpicker.com/product/2JLFf7/teamgroup-t-force-delta-rgb-32-gb-2-x-16-gb-ddr5-6000-cl30-memory-ff3d532g6000hc30dc01"
+  },
+  {
+    "slug": "lf-iii-pro-360",
+    "name": "Liquid Freezer III Pro 360",
+    "brand": "ARCTIC",
+    "category": "cooler",
+    "dimsMm": [
+      398,
+      120,
+      63
+    ],
+    "index": 4,
+    "imageUrls": [
+      "https://www.arctic.de/media/ea/1c/c7/1780903910/Liquid_Freezer_III_Pro_360_Black_g00_eha_award.png"
+    ],
+    "source": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-360/ACFRE00180A",
+    "note": "Radiator and fan stack only. Pump and hoses require separate anchors."
+  },
+  {
+    "slug": "rm1000x",
+    "name": "RM1000x",
+    "brand": "Corsair",
+    "category": "psu",
+    "dimsMm": [
+      180,
+      150,
+      86
+    ],
+    "index": 0,
+    "imageUrls": [
+      "https://res.cloudinary.com/corsair-pwa/image/upload/products/Power-Supply-Units/base-rmx-2021-config/Gallery/RM1000x_01.png"
+    ],
+    "source": "https://www.corsair.com/us/en/p/psu/cp-9020201-na/rmx-series-rm1000x-1000-watt-80-plus-gold-fully-modular-atx-psu-cp-9020201-na"
+  },
+  {
+    "slug": "p12-pro",
+    "name": "P12 Pro",
+    "brand": "ARCTIC",
+    "category": "fan",
+    "dimsMm": [
+      120,
+      120,
+      25
+    ],
+    "index": 60,
+    "imageUrls": [
+      "https://www.arctic.de/media/37/79/ed/1749735230/P12_Pro_g00_(1).png"
+    ],
+    "source": "https://www.arctic.de/en/P12-Pro/ACFAN00305A"
+  }
+]

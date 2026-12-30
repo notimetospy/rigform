@@ -1,0 +1,12 @@
+{
+  "gpu-4-msirtx3080gamingxtrio": {
+    "dimsMm": [
+      323,
+      140,
+      56
+    ],
+    "name": "MSI RTX 3080 Gaming X Trio",
+    "spec": "10 GB · 323 mm",
+    "source": "https://storage-asset.msi.com/datasheet/original/vga/global/GeForce-RTX-3080-GAMING-X-TRIO-10G.pdf"
+  }
+}

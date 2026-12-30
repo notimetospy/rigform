@@ -1,0 +1,205 @@
+import fs from "node:fs";
+// Snapshot from https://github.com/docyx/pc-part-dataset (2025-07-23).
+// Run with the folder containing data/json/*.json. Preserve order for saved builds.
+const dir = process.argv[2] || ".qa";
+const files = [
+  "case",
+  "cpu",
+  "motherboard",
+  "video-card",
+  "memory",
+  "internal-hard-drive",
+  "cpu-cooler",
+  "power-supply",
+  "case-fan",
+];
+const raw = files.map((k) =>
+  JSON.parse(fs.readFileSync(dir + "/" + k + ".json", "utf8")),
+);
+const families = {
+  5090: 575,
+  5080: 360,
+  "5070 Ti": 300,
+  5070: 250,
+  "5060 Ti": 180,
+  5060: 145,
+  5050: 130,
+  4090: 450,
+  "4080 SUPER": 320,
+  4080: 320,
+  "4070 Ti SUPER": 285,
+  "4070 Ti": 285,
+  "4070 SUPER": 220,
+  4070: 200,
+  "4060 Ti": 165,
+  4060: 115,
+  "3090 Ti": 450,
+  3090: 350,
+  "3080 Ti": 350,
+  3080: 350,
+  "3070 Ti": 290,
+  3070: 220,
+  "3060 Ti": 200,
+  3060: 170,
+  3050: 130,
+  "9070 XT": 304,
+  9070: 220,
+  "9060 XT": 160,
+  "7900 XTX": 355,
+  "7900 XT": 315,
+  "7900 GRE": 260,
+  "7800 XT": 263,
+  "7700 XT": 245,
+  "7600 XT": 190,
+  7600: 165,
+  "6950 XT": 335,
+  "6900 XT": 300,
+  "6800 XT": 300,
+  6800: 250,
+  "6750 XT": 250,
+  "6700 XT": 230,
+  "6650 XT": 180,
+  "6600 XT": 160,
+  6600: 132,
+  "6500 XT": 107,
+  6400: 53,
+  B580: 190,
+  B570: 150,
+  A770: 225,
+  A750: 225,
+};
+const cases = {
+  "Lian Li O11 VISION COMPACT": 408,
+  "Lian Li O11D EVO RGB": 455,
+  "Lian Li O11 Dynamic EVO XL": 460,
+};
+const archive = [];
+const rows = raw.map((list, i) => {
+  const found = new Map();
+  for (const p of list) {
+    const n = p.name,
+      price = p.price ? Math.ceil(p.price) : 0,
+      c = p.color ? " · " + p.color : "";
+    let r;
+    if (!i && cases[n])
+      r = ["ATX · " + cases[n] + " mm GPU" + c, cases[n], 360];
+    if (i === 1 && p.tdp) {
+      const socket = /^AMD Ryzen [3579] [789]\d{3}/.test(n)
+        ? "AM5"
+        : /^AMD Ryzen [3579] [12345]\d{3}/.test(n)
+          ? "AM4"
+          : /^Intel Core i[3579]-1[234]\d{3}/.test(n)
+            ? "LGA1700"
+            : /^Intel Core Ultra [579] 2\d\d/.test(n)
+              ? "LGA1851"
+              : "";
+      if (socket)
+        r = [
+          socket + " · " + p.core_count + " cores · " + p.tdp + " W",
+          p.tdp,
+          socket,
+        ];
+    }
+    if (
+      i === 2 &&
+      ["AM5", "AM4", "LGA1700", "LGA1851"].includes(p.socket) &&
+      ["ATX", "Micro ATX"].includes(p.form_factor) &&
+      p.memory_slots >= 2
+    ) {
+      const d = p.socket === "AM4" || /D4\b|DDR4/i.test(n) ? 4 : 5;
+      r = [
+        p.socket +
+          " · " +
+          (p.form_factor === "ATX" ? "ATX" : "mATX") +
+          " · DDR" +
+          d +
+          " · " +
+          p.memory_slots +
+          " DIMMs",
+        p.socket,
+        d,
+        p.memory_slots,
+      ];
+    }
+    if (i === 3 && p.length >= 160 && p.memory) {
+      const w =
+        families[
+          p.chipset
+            .replace(/^(GeForce RTX |Radeon RX |Arc )/, "")
+            .replace(/( \d+GB)?( LHR)?$/, "")
+        ];
+      if (w)
+        r = [
+          p.chipset + " · " + p.memory + " GB · " + p.length + " mm" + c,
+          w,
+          p.length,
+          w >= 450
+            ? 1000
+            : w >= 330
+              ? 850
+              : w >= 270
+                ? 750
+                : w >= 200
+                  ? 650
+                  : 550,
+          p.chipset,
+        ];
+    }
+    if (
+      i === 4 &&
+      [4, 5].includes(p.speed?.[0]) &&
+      [1, 2, 4].includes(p.modules?.[0]) &&
+      !/SO-DIMM|SODIMM|ECC|Registered/i.test(n)
+    )
+      r = [
+        p.modules.join(" × ") +
+          " GB · DDR" +
+          p.speed.join("-") +
+          (p.cas_latency ? " CL" + p.cas_latency : "") +
+          c,
+        p.speed[0],
+        p.modules[0],
+      ];
+    if (i === 5 && p.form_factor === "M.2-2280" && /PCIe/i.test(p.interface))
+      r = [p.capacity + " GB · " + p.interface];
+    if (i === 6 && [240, 360].includes(p.size))
+      r = [p.size + " mm · Liquid" + c, p.size];
+    if (i === 7 && p.type === "ATX" && p.wattage >= 400)
+      r = [
+        p.wattage + " W · ATX" + (p.efficiency ? " · " + p.efficiency : "") + c,
+        p.wattage,
+      ];
+    if (i === 8 && p.size === 120) {
+      const count = Number(n.match(/(\d+)[ -]Pack/i)?.[1] || 1);
+      if (count <= 3)
+        r = [count + " × 120 mm" + (p.pwm ? " · PWM" : "") + c, count];
+    }
+    if (!r) {
+      archive.push([
+        i,
+        n,
+        Object.entries(p)
+          .filter(([key, v]) => !["name", "price"].includes(key) && v != null)
+          .map(([key, v]) => key.replaceAll("_", " ") + " " + v)
+          .join(" · "),
+        price,
+      ]);
+      continue;
+    }
+    const key = n + " " + r[0];
+    if (!found.has(key) || !found.get(key)[1]) found.set(key, [n, price, ...r]);
+  }
+  return Array.from(found.values());
+});
+console.log(
+  rows.map((r) => r.length),
+  archive.length,
+  raw.flat().length,
+);
+fs.writeFileSync(
+  "app/stock.ts",
+  "// Generated by scripts/catalog.mjs. See assets/PC-PART-DATA-LICENSE.txt\nexport const stock = JSON.parse(" +
+    JSON.stringify(JSON.stringify(rows)) +
+    ");\n",
+);
+fs.writeFileSync("public/reference.json", JSON.stringify(archive));

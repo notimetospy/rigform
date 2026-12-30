@@ -1,0 +1,63 @@
+{
+  "source": "https://huggingface.co/datasets/Doshiba/pcpartpicker-parts-dataset",
+  "rows": 19270,
+  "images": 13508,
+  "complete": 1164,
+  "paired": 871,
+  "report": {
+    "case": {
+      "total": 9,
+      "images": 7,
+      "complete": 2,
+      "paired": 1
+    },
+    "cpu": {
+      "total": 157,
+      "images": 127,
+      "complete": 1,
+      "paired": 1
+    },
+    "mobo": {
+      "total": 1581,
+      "images": 1256,
+      "complete": 1,
+      "paired": 1
+    },
+    "gpu": {
+      "total": 2091,
+      "images": 1829,
+      "complete": 2,
+      "paired": 2
+    },
+    "ram": {
+      "total": 8271,
+      "images": 5591,
+      "complete": 1136,
+      "paired": 844
+    },
+    "storage": {
+      "total": 1807,
+      "images": 1465,
+      "complete": 19,
+      "paired": 19
+    },
+    "cooler": {
+      "total": 955,
+      "images": 872,
+      "complete": 1,
+      "paired": 1
+    },
+    "psu": {
+      "total": 3075,
+      "images": 2360,
+      "complete": 1,
+      "paired": 1
+    },
+    "fan": {
+      "total": 1324,
+      "images": 1,
+      "complete": 1,
+      "paired": 1
+    }
+  }
+}

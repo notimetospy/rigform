@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>GPU clearance drawing</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      max-width: 980px;
+      margin: 5vw auto;
+      padding: 0 4vw;
+      color: #111;
+      background: white;
+      font:
+        14px Arial,
+        sans-serif;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-block: 2px solid;
+      padding: 14px 0;
+    }
+    h1 {
+      font-size: 21px;
+      margin: 0;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      margin: 2em auto;
+    }
+    text {
+      stroke: none;
+      fill: #111;
+      font: 16px monospace;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    td,
+    th {
+      padding: 10px;
+      border-bottom: 1px solid #bbb;
+    }
+    footer {
+      margin-top: 42px;
+      font: 12px monospace;
+    }
+    button {
+      background: white;
+      border: 1px solid;
+      padding: 10px;
+      cursor: pointer;
+    }
+    @media print {
+      button {
+        display: none;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .line {
+        stroke-dasharray: 1000;
+        animation: draw 1s ease-out;
+      }
+      @keyframes draw {
+        from {
+          stroke-dashoffset: 1000;
+        }
+      }
+    }
+    body {
+      max-width: 1080px;
+      margin: 32px auto;
+      font:
+        14px/1.5 "Helvetica Neue",
+        Arial,
+        sans-serif;
+    }
+    header {
+      border: 1.2px solid #111;
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 1fr repeat(3, auto);
+      padding: 0;
+    }
+    header > div {
+      padding: 18px 22px;
+    }
+    header > div + div {
+      border-left: 1px solid;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    h1 {
+      font-size: clamp(17px, 2.4vw, 25px);
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      font-weight: 450;
+    }
+    header small,
+    th,
+    footer,
+    button {
+      font:
+        600 11px/1.5 Arial,
+        sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .notes {
+      display: flex;
+      gap: 4%;
+      margin: 12px 0 0;
+    }
+    .notes p {
+      flex: 1;
+      font-size: 13px;
+    }
+    svg {
+      margin: 10px auto 24px;
+      min-width: 550px;
+    }
+    text {
+      font:
+        500 14px Helvetica,
+        Arial,
+        sans-serif;
+      paint-order: stroke;
+      stroke: white;
+      stroke-width: 4;
+    }
+    section {
+      overflow: auto;
+    }
+    td,
+    th {
+      padding: 10px 16px;
+    }
+    th {
+      border-block: 1px solid #111;
+      background: #f5f5f5;
+    }
+    td:last-child,
+    th:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      margin-top: 22px;
+      border-width: 1px;
+    }
+    button {
+      border-radius: 8px;
+    }
+    button:hover {
+      background: #eee;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+    @media (max-width: 700px) {
+      header {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      header > div:first-child {
+        grid-column: 1/-1;
+        border-bottom: 1px solid;
+      }
+      header > div {
+        padding: 10px;
+      }
+      header > div:nth-child(2) {
+        border: 0;
+      }
+      .notes {
+        display: block;
+      }
+      footer {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      body {
+        margin: 14px auto;
+      }
+    }
+    @media print {
+      footer a {
+        display: none;
+      }
+      svg {
+        min-width: 0;
+      }
+      section {
+        overflow: visible;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <h1>Graphics card clearance</h1>
+      Side elevation · installation envelope
+    </div>
+    <div><small>Drawing</small>MECH-001 / B</div>
+    <div><small>Units</small>mm</div>
+    <div><small>Scale</small>Do not scale</div>
+  </header>
+  <div class="notes">
+    <p>
+      01 &nbsp; Length envelope only. Dimensions in millimetres. Vertical
+      geometry is schematic.
+    </p>
+    <p>
+      02 &nbsp; Sample catalog data. Confirm installed radiator and cable
+      clearances separately.
+    </p>
+  </div>
+  <section>
+    <svg
+      viewBox="0 0 840 360"
+      role="img"
+      aria-label="Side elevation showing graphics card length and remaining case clearance"
+    >
+      <defs>
+        <marker
+          id="arrow"
+          markerWidth="8"
+          markerHeight="8"
+          refX="8"
+          refY="4"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0L8 4 0 8Z" />
+        </marker>
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+          <path d="M0 7 7 0" stroke="#888" />
+        </pattern>
+      </defs>
+      <g stroke="#111" fill="none">
+        <rect
+          id="envelope"
+          x="64"
+          y="88"
+          width="692"
+          height="187"
+          stroke-width="2"
+        />
+        <path id="guides" d="M80 24V300M740 24V300" stroke-width=".7" />
+        <path
+          class="line"
+          id="span"
+          d="M80 43H740"
+          marker-start="url(#arrow)"
+          marker-end="url(#arrow)"
+        />
+        <text x="400" y="33">L1</text>
+        <rect
+          id="card"
+          x="80"
+          y="131"
+          width="1"
+          height="96"
+          fill="#eee"
+          stroke-width="2"
+        />
+        <text x="114" y="186">GPU</text>
+        <rect id="gap" y="131" height="96" fill="url(#hatch)" />
+        <path id="end" />
+        <path id="dim" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <text x="189" y="338">L2</text>
+        <path id="leader" />
+        <text x="784" y="125">E1</text>
+      </g>
+    </svg>
+  </section>
+  <table>
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Variable</th>
+        <th>Value (mm)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>L1</td>
+        <td>case-gpu-limit</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>L2</td>
+        <td>card-length</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>E1</td>
+        <td>free-length</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <footer>
+    <span id="status"></span><a href="/">Configurator</a
+    ><button onclick="print()">Print drawing</button>
+  </footer>
+  <script>
+    const q = new URLSearchParams(location.search),
+      gpu = Number(q.get("gpu")) || 304,
+      limit = Number(q.get("limit")) || 435,
+      scale = 660 / Math.max(gpu, limit),
+      x = 80 + scale * gpu,
+      xmax = 80 + scale * limit;
+    function attr(id, k, v) {
+      document.getElementById(id).setAttribute(k, v);
+    }
+    attr("envelope", "width", xmax - 48);
+    attr("span", "d", "M80 43H" + xmax);
+    attr("guides", "d", "M80 24V300M" + xmax + " 24V300");
+    attr("card", "width", x - 80);
+    attr("gap", "x", Math.min(x, xmax));
+    attr("gap", "width", Math.abs(xmax - x));
+    attr("end", "d", "M" + x + " 128V327 M80 300V327");
+    attr("dim", "d", "M80 313H" + x);
+    attr("leader", "d", "M780 120H765L" + (x + xmax) / 2 + " 162");
+    document
+      .querySelectorAll("td:last-child")
+      .forEach(
+        (el, i) =>
+          (el.textContent = [limit, gpu, "L1 − L2 = " + (limit - gpu)][i]),
+      );
+    document.querySelector("#status").textContent =
+      gpu > limit ? "EXCEEDS LIMIT" : "WITHIN LENGTH LIMIT";
+  </script>
+</html>

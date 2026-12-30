@@ -1,0 +1,2 @@
+# Rigform studio
+The physical model leads. Give the viewer a pale neutral sweep and a contact shadow. White controls and a white parts list use graphite text, slim rules, and orange for the active tool and primary action. Green and red communicate compatibility with supporting labels. Geist Sans serves the entire workspace, with tabular figures for prices and dimensions. Keep controls near the edge of the viewport, reachable without covering the case. At phone widths, put the model above the list. Use monochrome dimension sheets for engineering checks.
